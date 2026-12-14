@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -5,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080509">
 <title>niksss_yyy — links</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,8 +13,6 @@
 <style>
 :root {
   --white: #fff6f8;
-  --muted: #d7bdc5;
-  --red: #a52c4e;
 }
 
 * { box-sizing: border-box; }
@@ -107,28 +105,22 @@ body {
   padding: 27px 28px 24px;
   border-radius: 32px;
   text-align: center;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(119,34,53,.54),
-      rgba(45,10,22,.72) 35%,
-      rgba(9,8,13,.83) 70%,
-      rgba(91,19,39,.48)
-    );
-
+  background: linear-gradient(
+    145deg,
+    rgba(119,34,53,.54),
+    rgba(45,10,22,.72) 35%,
+    rgba(9,8,13,.83) 70%,
+    rgba(91,19,39,.48)
+  );
   border: 1px solid rgba(255,190,202,.36);
-
   backdrop-filter: blur(35px) saturate(155%);
   -webkit-backdrop-filter: blur(35px) saturate(155%);
-
   box-shadow:
     0 25px 85px rgba(0,0,0,.58),
     0 0 45px rgba(125,22,48,.22),
     inset 0 1px 2px rgba(255,230,235,.38),
     inset 0 -1px 2px rgba(255,255,255,.10),
     inset 0 0 38px rgba(120,25,48,.14);
-
   animation: appear .9s cubic-bezier(.16,1,.3,1) both;
   transition: transform .35s, box-shadow .35s;
 }
@@ -154,11 +146,36 @@ body {
 .snow-layer {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 1;
+  overflow: hidden;
   pointer-events: none;
   border-radius: inherit;
+}
+
+.snowflake {
+  position: absolute;
+  top: -18px;
+  color: #e4f4ff;
+  font-family: Arial, sans-serif;
+  font-size: var(--size);
+  line-height: 1;
+  opacity: 0;
+  text-shadow: 0 0 5px #b9e2ff, 0 0 12px rgba(170,220,255,.9);
+  animation: snowfall var(--duration) linear var(--delay) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0,-20px,0) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: var(--opacity); }
+  90% { opacity: var(--opacity); }
+  100% {
+    transform: translate3d(var(--drift), calc(100vh + 100px), 0) rotate(360deg);
+    opacity: 0;
+  }
 }
 
 .card > :not(.snow-layer) {
@@ -419,18 +436,11 @@ h1 {
   width: 45%;
   height: 300%;
   transform: rotate(28deg);
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255,255,255,.34),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.34), transparent);
   transition: left .65s ease;
 }
 
-.link:hover::before {
-  left: 130%;
-}
+.link:hover::before { left: 130%; }
 
 .link:hover {
   transform: translateY(-4px) scale(1.025);
@@ -446,80 +456,41 @@ h1 {
   box-shadow: 0 3px 0 rgba(0,0,0,.2), inset 0 2px 5px rgba(0,0,0,.18);
 }
 
-/* TELEGRAM */
-
 .link.telegram {
   background: linear-gradient(135deg,#36b8ee,#168bd0);
-  box-shadow:
-    0 7px 0 #09639e,
-    0 12px 27px rgba(28,155,220,.28),
-    inset 0 1px rgba(255,255,255,.35);
+  box-shadow: 0 7px 0 #09639e, 0 12px 27px rgba(28,155,220,.28), inset 0 1px rgba(255,255,255,.35);
 }
 
 .link.telegram:hover {
-  box-shadow:
-    0 10px 0 #09639e,
-    0 17px 35px rgba(28,155,220,.42),
-    0 0 25px rgba(54,184,238,.2);
+  box-shadow: 0 10px 0 #09639e, 0 17px 35px rgba(28,155,220,.42), 0 0 25px rgba(54,184,238,.2);
 }
-
-/* TIKTOK */
 
 .link.tiktok {
   background: linear-gradient(110deg,#111217,#24242b);
   border: 1px solid rgba(255,255,255,.25);
-  box-shadow:
-    0 7px 0 #050507,
-    0 12px 27px rgba(0,0,0,.35),
-    -3px 0 12px rgba(37,244,238,.12),
-    3px 0 12px rgba(254,44,85,.12);
+  box-shadow: 0 7px 0 #050507, 0 12px 27px rgba(0,0,0,.35), -3px 0 12px rgba(37,244,238,.12), 3px 0 12px rgba(254,44,85,.12);
 }
 
 .link.tiktok:hover {
-  box-shadow:
-    0 10px 0 #050507,
-    0 17px 35px rgba(0,0,0,.4),
-    -5px 0 18px rgba(37,244,238,.25),
-    5px 0 18px rgba(254,44,85,.25);
+  box-shadow: 0 10px 0 #050507, 0 17px 35px rgba(0,0,0,.4), -5px 0 18px rgba(37,244,238,.25), 5px 0 18px rgba(254,44,85,.25);
 }
-
-/* YOUTUBE */
 
 .link.youtube {
   background: linear-gradient(135deg,#ff4545,#d90019);
-  box-shadow:
-    0 7px 0 #a60013,
-    0 12px 27px rgba(255,30,50,.25),
-    inset 0 1px rgba(255,255,255,.3);
+  box-shadow: 0 7px 0 #a60013, 0 12px 27px rgba(255,30,50,.25), inset 0 1px rgba(255,255,255,.3);
 }
 
 .link.youtube:hover {
-  box-shadow:
-    0 10px 0 #a60013,
-    0 17px 35px rgba(255,30,50,.4),
-    0 0 25px rgba(255,45,60,.2);
+  box-shadow: 0 10px 0 #a60013, 0 17px 35px rgba(255,30,50,.4), 0 0 25px rgba(255,45,60,.2);
 }
 
-/* INSTAGRAM */
-
 .link.instagram {
-  background: linear-gradient(
-    115deg,
-    #7650d9,
-    #d74791 48%,
-    #fa824d 100%
-  );
-  box-shadow:
-    0 7px 0 #80315e,
-    0 12px 27px rgba(220,65,135,.25),
-    inset 0 1px rgba(255,255,255,.32);
+  background: linear-gradient(115deg,#7650d9,#d74791 48%,#fa824d 100%);
+  box-shadow: 0 7px 0 #80315e, 0 12px 27px rgba(220,65,135,.25), inset 0 1px rgba(255,255,255,.32);
 }
 
 .link.instagram:hover {
-  box-shadow:
-    0 10px 0 #80315e,
-    0 17px 35px rgba(220,65,135,.42),
-    0 0 25px rgba(230,85,155,.2);
+  box-shadow: 0 10px 0 #80315e, 0 17px 35px rgba(220,65,135,.42), 0 0 25px rgba(230,85,155,.2);
 }
 
 /* ИКОНКИ */
@@ -552,9 +523,7 @@ h1 {
   text-transform: uppercase;
 }
 
-.footer b {
-  color: #ffe8ee;
-}
+.footer b { color: #ffe8ee; }
 
 /* АНИМАЦИИ */
 
@@ -563,13 +532,8 @@ h1 {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes drift {
-  to { transform: translate(9vw,7vh) scale(1.2); }
-}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drift { to { transform: translate(9vw,7vh) scale(1.2); } }
 
 @keyframes twinkle {
   0%,100% { opacity: .25; transform: scale(.7) rotate(0); }
@@ -584,19 +548,11 @@ h1 {
   .spark.s1 { left: 7%; }
   .spark.s2 { right: 7%; }
 }
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
 </style>
 </head>
 
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
-
 <div class="nebula a"></div>
 <div class="nebula b"></div>
 
@@ -607,7 +563,7 @@ h1 {
 
 <main class="scene">
 <section class="card" id="card">
-  <canvas class="snow-layer" id="snowflakes" aria-hidden="true"></canvas>
+  <div class="snow-layer" id="snowflakes" aria-hidden="true"></div>
 
   <div class="topline">
     <div class="brand"><span class="gem">✦</span> DARK RUBY</div>
@@ -622,7 +578,6 @@ h1 {
   </div>
 
   <div class="eyebrow">✧ creator profile</div>
-
   <h1>niksss_yyy</h1>
   <div class="handle">@niksss_yyy</div>
 
@@ -634,7 +589,6 @@ h1 {
   <div class="section-label">Мои площадки</div>
 
   <div class="links">
-
     <a class="link telegram" href="https://t.me/niksyyyyy_bot" target="_blank" rel="noopener noreferrer">
       <span class="icon">✈</span>
       Сотрудничество в Telegram
@@ -658,29 +612,22 @@ h1 {
       <span class="icon">◎</span>
       Instagram
     </a>
-
   </div>
 
   <div class="footer">ONE PROFILE <b>·</b> ALL LINKS <b>·</b> ✦</div>
-
 </section>
 </main>
 
 <script>
 (() => {
   const starsCanvas = document.getElementById('stars');
-  const starsCtx = starsCanvas.getContext('2d');
-  const snowCanvas = document.getElementById('snowflakes');
-  const snowCtx = snowCanvas.getContext('2d');
+  const ctx = starsCanvas.getContext('2d');
+  const snowLayer = document.getElementById('snowflakes');
   const card = document.getElementById('card');
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let width = 0;
   let height = 0;
   let stars = [];
-  let flakes = [];
-  let snowWidth = 0;
-  let snowHeight = 0;
 
   function resizeStars() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -691,145 +638,86 @@ h1 {
     starsCanvas.height = Math.round(height * dpr);
     starsCanvas.style.width = width + 'px';
     starsCanvas.style.height = height + 'px';
-    starsCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     stars = Array.from(
       { length: Math.min(190, Math.floor(width * height / 6500)) },
       () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 1.35 + 0.25,
+        r: Math.random() * 1.35 + .25,
         phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.018 + 0.004,
-        drift: (Math.random() - 0.5) * 0.12
+        speed: Math.random() * .0018 + .0004,
+        drift: (Math.random() - .5) * .12
       })
     );
   }
 
   function drawStars(time) {
-    starsCtx.clearRect(0, 0, width, height);
+    ctx.clearRect(0, 0, width, height);
 
     for (const star of stars) {
-      const alpha = 0.25 + (Math.sin(time * star.speed + star.phase) + 1) * 0.32;
-      starsCtx.beginPath();
-      starsCtx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
-      starsCtx.fillStyle = `rgba(210,220,255,${alpha})`;
-      starsCtx.fill();
+      const alpha = .25 + (Math.sin(time * star.speed + star.phase) + 1) * .32;
 
-      if (!reduced) {
-        star.y += 0.035;
-        star.x += star.drift;
-        if (star.y > height + 3) star.y = -3;
-        if (star.x > width + 3) star.x = -3;
-        if (star.x < -3) star.x = width + 3;
-      }
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(210,220,255,${alpha})`;
+      ctx.fill();
+
+      star.y += .035;
+      star.x += star.drift;
+
+      if (star.y > height + 3) star.y = -3;
+      if (star.x > width + 3) star.x = -3;
+      if (star.x < -3) star.x = width + 3;
     }
   }
 
-  function makeFlake() {
-    return {
-      x: Math.random() * Math.max(snowWidth, 1),
-      y: Math.random() * Math.max(snowHeight, 1),
-      size: Math.random() * 3.2 + 2.2,
-      speed: Math.random() * 0.38 + 0.16,
-      drift: (Math.random() - 0.5) * 0.32,
-      phase: Math.random() * Math.PI * 2,
-      sway: Math.random() * 0.018 + 0.006,
-      opacity: Math.random() * 0.38 + 0.48
-    };
-  }
-
-  function resizeSnow() {
-    const rect = card.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    snowWidth = Math.max(1, rect.width);
-    snowHeight = Math.max(1, rect.height);
-
-    snowCanvas.width = Math.round(snowWidth * dpr);
-    snowCanvas.height = Math.round(snowHeight * dpr);
-    snowCanvas.style.width = '100%';
-    snowCanvas.style.height = '100%';
-    snowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const count = Math.max(18, Math.min(42, Math.round(snowWidth / 10)));
-    flakes = Array.from({ length: count }, makeFlake);
-  }
-
-  function drawSnow(time) {
-    snowCtx.clearRect(0, 0, snowWidth, snowHeight);
-
-    for (const flake of flakes) {
-      const sway = Math.sin(time * flake.sway + flake.phase) * 0.7;
-      const x = flake.x + sway;
-
-      snowCtx.save();
-      snowCtx.translate(x, flake.y);
-      snowCtx.strokeStyle = `rgba(224,242,255,${flake.opacity})`;
-      snowCtx.shadowColor = 'rgba(177,220,255,0.9)';
-      snowCtx.shadowBlur = 7;
-      snowCtx.lineWidth = 0.85;
-      snowCtx.lineCap = 'round';
-
-      // Маленькая шестилучевая снежинка с веточками.
-      for (let arm = 0; arm < 6; arm++) {
-        snowCtx.save();
-        snowCtx.rotate(arm * Math.PI / 3);
-        snowCtx.beginPath();
-        snowCtx.moveTo(0, 0);
-        snowCtx.lineTo(0, -flake.size);
-        snowCtx.moveTo(0, -flake.size * 0.55);
-        snowCtx.lineTo(-flake.size * 0.22, -flake.size * 0.78);
-        snowCtx.moveTo(0, -flake.size * 0.55);
-        snowCtx.lineTo(flake.size * 0.22, -flake.size * 0.78);
-        snowCtx.stroke();
-        snowCtx.restore();
-      }
-
-      snowCtx.restore();
-
-      if (!reduced) {
-        flake.y += flake.speed;
-        flake.x += flake.drift;
-
-        if (flake.y > snowHeight + 8) {
-          flake.y = -8;
-          flake.x = Math.random() * snowWidth;
-        }
-
-        if (flake.x < -8) flake.x = snowWidth + 8;
-        if (flake.x > snowWidth + 8) flake.x = -8;
-      }
-    }
-  }
-
-  function frame(time) {
+  function animate(time) {
     drawStars(time);
-    drawSnow(time);
+    window.requestAnimationFrame(animate);
+  }
 
-    if (!reduced) {
-      window.requestAnimationFrame(frame);
+  function createSnow() {
+    snowLayer.replaceChildren();
+
+    const count = Math.max(24, Math.min(48, Math.round(card.clientWidth / 8)));
+
+    for (let i = 0; i < count; i++) {
+      const flake = document.createElement('span');
+
+      flake.className = 'snowflake';
+      flake.textContent = '❄';
+      flake.style.left = (Math.random() * 100) + '%';
+      flake.style.setProperty('--size', (7 + Math.random() * 7) + 'px');
+      flake.style.setProperty('--duration', (6 + Math.random() * 9) + 's');
+      flake.style.setProperty('--delay', (-Math.random() * 15) + 's');
+      flake.style.setProperty('--drift', ((Math.random() - .5) * 90) + 'px');
+      flake.style.setProperty('--opacity', (.55 + Math.random() * .4).toFixed(2));
+
+      snowLayer.appendChild(flake);
     }
   }
 
   resizeStars();
-  resizeSnow();
+  createSnow();
 
   window.addEventListener('resize', () => {
     resizeStars();
-    resizeSnow();
+    createSnow();
   });
 
   if ('ResizeObserver' in window) {
-    const observer = new ResizeObserver(resizeSnow);
+    const observer = new ResizeObserver(createSnow);
     observer.observe(card);
   }
 
   /* ДВИЖЕНИЕ КАРТОЧКИ ЗА КУРСОРОМ */
 
-  if (!reduced && window.matchMedia('(pointer:fine)').matches) {
+  if (window.matchMedia('(pointer:fine)').matches) {
     window.addEventListener('pointermove', event => {
-      const x = event.clientX / window.innerWidth - 0.5;
-      const y = event.clientY / window.innerHeight - 0.5;
+      const x = event.clientX / window.innerWidth - .5;
+      const y = event.clientY / window.innerHeight - .5;
 
       card.style.transform =
         `rotateY(${x * 4}deg) rotateX(${-y * 4}deg)`;
@@ -840,7 +728,7 @@ h1 {
     });
   }
 
-  window.requestAnimationFrame(frame);
+  window.requestAnimationFrame(animate);
 })();
 </script>
 </body>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050611" />
+  <title>niksss_yyy — TikTok</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --violet:#9b7bff; --blue:#62d8ff; --pink:#e18bff;
+      --text:#f7f4ff; --muted:#aaa8c4;
+    }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; }
+    body {
+      min-height:100vh; display:grid; place-items:center; overflow:hidden;
+      padding:24px; color:var(--text);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 48%, rgba(52,45,112,.25), transparent 42%),
+        radial-gradient(ellipse at 12% 18%, rgba(63,66,160,.23), transparent 35%),
+        radial-gradient(ellipse at 88% 82%, rgba(20,105,145,.2), transparent 38%),
+        #050611;
+    }
+    #stars { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
+    .nebula {
+      position:fixed; width:55vw; height:55vw; min-width:420px; min-height:420px;
+      border-radius:50%; filter:blur(85px); opacity:.16; pointer-events:none; z-index:0;
+      animation:nebulaDrift 24s ease-in-out infinite alternate;
+    }
+    .nebula.a { background:#6951db; top:-35%; left:-20%; }
+    .nebula.b { background:#147da5; right:-25%; bottom:-38%; animation-delay:-12s; }
+    .vignette { position:fixed; inset:0; z-index:1; pointer-events:none; background:radial-gradient(ellipse,transparent 35%,rgba(0,0,0,.5) 100%); }
+    .scene { position:relative; z-index:2; perspective:1100px; }
+    .card {
+      width:min(440px,calc(100vw - 32px)); position:relative; isolation:isolate;
+      padding:43px 32px 30px; text-align:center; border-radius:30px;
+      border:1px solid rgba(198,190,255,.22);
+      background:linear-gradient(145deg,rgba(26,27,61,.76),rgba(9,12,30,.78));
+      box-shadow:0 35px 100px rgba(0,0,0,.58),0 0 70px rgba(112,91,255,.12),inset 0 1px rgba(255,255,255,.12);
+      backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px);
+      animation:cardEntrance 1.15s cubic-bezier(.16,1,.3,1) both, cardFloat 7s ease-in-out 1.2s infinite;
+      transform-style:preserve-3d; transition:border-color .4s, box-shadow .4s;
+    }
+    .card::before {
+      content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px;
+      background:conic-gradient(from var(--angle,0deg),transparent 0 20%,rgba(115,210,255,.8) 30%,rgba(184,132,255,.85) 45%,transparent 60% 100%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;
+      animation:borderOrbit 10s linear infinite;
+    }
+    .card::after {
+      content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:-1;
+      background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.055) 43%,transparent 60%);
+      transform:translateX(-120%); animation:glassSweep 8s ease-in-out 2s infinite;
+    }
+    .orbit {
+      position:absolute; left:50%; top:75px; width:184px; height:184px; border:1px solid rgba(151,139,255,.19);
+      border-radius:50%; transform:translate(-50%,-50%) rotateX(68deg); pointer-events:none;
+      box-shadow:0 0 22px rgba(115,135,255,.08); 
+    }
+    .orbit::before,.orbit::after { content:""; position:absolute; border-radius:50%; }
+    .orbit::before { width:7px;height:7px;top:17px;left:22px;background:#82dfff;box-shadow:0 0 13px 4px rgba(99,204,255,.65); }
+    .orbit::after { width:5px;height:5px;bottom:15px;right:27px;background:#d7a2ff;box-shadow:0 0 12px 4px rgba(195,130,255,.7); }
+    .avatar-wrap {
+      width:112px;height:112px;margin:0 auto 23px;padding:3px;border-radius:50%;position:relative;
+      background:conic-gradient(from 0deg,#69dfff,#a28bff,#f0a3ff,#5f9fff,#69dfff);
+      box-shadow:0 0 24px rgba(123,158,255,.35),0 0 55px rgba(154,116,255,.15);
+      animation:avatarSpin 12s linear infinite;
+    }
+    .avatar-wrap::before { content:"";position:absolute;inset:-9px;border:1px solid rgba(150,160,255,.28);border-radius:50%;animation:ringPulse 3.2s ease-in-out infinite; }
+    .avatar { width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#33345f,#111426 65%);border:4px solid #111426;font-size:35px;font-weight:800;letter-spacing:-3px; }
+    .eyebrow { color:#bdb9e4;font-size:10px;text-transform:uppercase;letter-spacing:4px;margin-bottom:10px; }
+    h1 { margin:0;font-size:clamp(29px,7vw,36px);letter-spacing:-1.6px;font-weight:800;text-shadow:0 0 28px rgba(175,153,255,.35); }
+    .handle { color:#aaa8c4;font-size:14px;margin-top:8px; }
+    .bio { color:#d0cee5;font-size:14px;line-height:1.75;margin:22px auto 25px;max-width:290px; }
+    .button {
+      display:flex;align-items:center;justify-content:center;gap:11px;width:100%;padding:16px 20px;
+      border-radius:15px;color:white;text-decoration:none;font-size:15px;font-weight:750;
+      background:linear-gradient(105deg,#6956d9,#8b63e8 52%,#477fc9);
+      border:1px solid rgba(219,213,255,.24);box-shadow:0 10px 32px rgba(94,83,210,.32),inset 0 1px rgba(255,255,255,.22);
+      transition:transform .3s,box-shadow .3s,filter .3s;position:relative;overflow:hidden;
+    }
+    .button::before { content:"";position:absolute;top:-80%;left:-35%;width:30%;height:260%;background:rgba(255,255,255,.22);transform:rotate(25deg);transition:left .7s; }
+    .button:hover { transform:translateY(-4px) scale(1.015);box-shadow:0 16px 42px rgba(109,101,239,.48);filter:brightness(1.12); }
+    .button:hover::before { left:120%; }
+    .button:active { transform:scale(.985); }
+    .tiktok { width:19px;height:19px; }
+
+    .socials { display:grid; gap:11px; margin-top:4px; }
+    .button.secondary {
+      background:rgba(255,255,255,.045);
+      border:1px solid rgba(184,181,255,.2);
+      box-shadow:inset 0 1px rgba(255,255,255,.07),0 6px 22px rgba(0,0,0,.12);
+      color:#e9e7ff;
+    }
+    .button.secondary:hover { background:rgba(133,119,255,.15); box-shadow:0 12px 30px rgba(105,100,220,.2); }
+    .social-icon { font-size:19px; line-height:1; width:19px; text-align:center; }
+
+    .footer { margin-top:24px;color:#777995;font-size:11px;letter-spacing:.7px; }
+    .dot { display:inline-block;width:5px;height:5px;border-radius:50%;background:#83e5d0;margin:0 8px 1px 0;box-shadow:0 0 12px #83e5d0;animation:dotPulse 2s ease-in-out infinite; }
+    .spark { position:fixed;z-index:1;pointer-events:none;color:#b9c9ff;text-shadow:0 0 12px #8aa8ff;animation:twinkle 4s ease-in-out infinite; }
+    .spark.s1 {top:18%;left:17%;font-size:13px}.spark.s2 {top:25%;right:19%;font-size:9px;animation-delay:-1.5s}.spark.s3 {bottom:18%;left:22%;font-size:11px;animation-delay:-2.3s}.spark.s4 {bottom:24%;right:15%;font-size:14px;animation-delay:-.8s}
+    @keyframes cardEntrance { from {opacity:0;transform:translateY(45px) scale(.92) rotateX(9deg)} to {opacity:1;transform:translateY(0) scale(1) rotateX(0)} }
+    @keyframes cardFloat { 0%,100% {translate:0 0} 50% {translate:0 -9px} }
+    @keyframes avatarSpin { to {transform:rotate(360deg)} }
+    @keyframes ringPulse { 0%,100% {transform:scale(.96);opacity:.35} 50% {transform:scale(1.08);opacity:.85} }
+    @keyframes borderOrbit { to {--angle:360deg} }
+    @keyframes glassSweep { 0%,65%,100% {transform:translateX(-120%)} 82% {transform:translateX(120%)} }
+    @keyframes nebulaDrift { to {transform:translate(9vw,7vh) scale(1.2)} }
+    @keyframes twinkle { 0%,100% {opacity:.25;transform:scale(.7) rotate(0)} 50% {opacity:1;transform:scale(1.3) rotate(35deg)} }
+    @keyframes dotPulse { 50% {opacity:.45;box-shadow:0 0 4px #83e5d0} }
+    @media (max-width:520px) { .card {padding:39px 25px 27px}.orbit {top:70px;width:170px;height:170px}.spark.s1{left:7%}.spark.s2{right:7%} }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after {animation:none!important;transition:none!important} }
+  </style>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="nebula a"></div><div class="nebula b"></div><div class="vignette"></div>
+  <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="spark s4">✧</span>
+  <main class="scene">
+    <section class="card" id="card">
+      <div class="orbit"></div>
+      <div class="avatar-wrap"><div class="avatar">N</div></div>
+      <div class="eyebrow">мой профиль · online universe</div>
+      <h1>niksss_yyy</h1>
+      <div class="handle">@niksss_yyy</div>
+      <p class="bio">По вопросам сотрудничества — Telegram.<br>Мои площадки собраны здесь ✦</p>
+      <div class="socials">
+        <a class="button" href="https://t.me/niksyyyyy_bot" target="_blank" rel="noopener noreferrer">
+          <span class="social-icon">✉</span> Сотрудничество в Telegram
+        </a>
+        <a class="button secondary" href="https://www.tiktok.com/@niksss_yyy?_r=1&amp;_t=ZS-965dWErFJDB" target="_blank" rel="noopener noreferrer">
+          <svg class="tiktok" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.5v13.67a2.9 2.9 0 0 1-2.9 2.9 2.9 2.9 0 1 1 2.9-2.9c0-.2-.02-.4-.05-.59V11.5a6.4 6.4 0 1 0 3.55 5.72V9.8a8.3 8.3 0 0 0 4.85 1.56V7.9c-.37 0-.73-.04-1.08-.12Z"/></svg>
+          TikTok
+        </a>
+        <a class="button secondary" href="https://youtube.com/@niksyyyy7y?si=s-fjHX0vVco5nYNz" target="_blank" rel="noopener noreferrer">
+          <span class="social-icon">▶</span> YouTube
+        </a>
+        <a class="button secondary" href="https://www.instagram.com/n1kksyyyy?hvrq=MTRqZDAxZ2RkYzI2Ng%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">
+          <span class="social-icon">◎</span> Instagram
+        </a>
+      </div>
+      <div class="footer"><span class="dot"></span>мои социальные сети</div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const canvas = document.getElementById('stars');
+      const ctx = canvas.getContext('2d');
+      let w, h, stars = [], shooting = [];
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = innerWidth; h = innerHeight;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        stars = Array.from({length:Math.min(190,Math.floor(w*h/6500))},() => ({
+          x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.35+.25,
+          phase:Math.random()*Math.PI*2,speed:Math.random()*.018+.004,
+          drift:(Math.random()-.5)*.12
+        }));
+      }
+      function frame(t) {
+        ctx.clearRect(0,0,w,h);
+        for (const s of stars) {
+          const alpha = .25 + (Math.sin(t*s.speed+s.phase)+1)*.32;
+          ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+          ctx.fillStyle=`rgba(210,220,255,${alpha})`;ctx.fill();
+          if (!reduced) { s.y += .035; s.x += s.drift; if(s.y>h+3)s.y=-3; if(s.x>w+3)s.x=-3; }
+        }
+        if (!reduced && Math.random()<.006) shooting.push({x:Math.random()*w*.8,y:Math.random()*h*.55,vx:5+Math.random()*3,vy:2.5+Math.random()*2,life:0});
+        shooting = shooting.filter(p=>p.life<24);
+        for(const p of shooting) {
+          const g=ctx.createLinearGradient(p.x,p.y,p.x-p.vx*7,p.y-p.vy*7);
+          g.addColorStop(0,'rgba(225,235,255,.9)');g.addColorStop(1,'rgba(130,150,255,0)');
+          ctx.strokeStyle=g;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*7,p.y-p.vy*7);ctx.stroke();
+          p.x+=p.vx;p.y+=p.vy;p.life++;
+        }
+        requestAnimationFrame(frame);
+      }
+      resize();addEventListener('resize',resize);requestAnimationFrame(frame);
+      if (!reduced && matchMedia('(pointer:fine)').matches) {
+        const card=document.getElementById('card');
+        addEventListener('pointermove',e=>{
+          const x=(e.clientX/innerWidth-.5),y=(e.clientY/innerHeight-.5);
+          card.style.transform=`rotateY(${x*5}deg) rotateX(${-y*5}deg)`;
+        });
+        addEventListener('pointerleave',()=>card.style.transform='');
+      }
+    })();
+  </script>
+</body>
+</html>
